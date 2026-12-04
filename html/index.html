@@ -3,83 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Streha - gjej qëndrime afatshkurtra dhe afatgjata në Kosovë, Shqipëri dhe rajon.">
+  <title>Streha - Gjej vendin e duhur për ty</title>
   <link rel="stylesheet" href="../CSS/style.css">
-  <title>Streha</title>
- 
+  <script src="../JS/script.js" defer></script>
 </head>
+
 <body>
-<header>
-  <a href="index.html">Streha.</a>
-  <nav>
-    <ul>
-      <li>Ballina</li>
-      <li>Njoftimet</li>
-      <li>Hyr</li>
-    </ul>
-  </nav>
-</header>
 
-<section>
-  <h1> Gjej vendin e duher per ty!</h1>
-    <p>Qendrime afatshkurte dhe afatgjate, ne Kosove,Shqiperi, dhe rajon.</p>
-  <div>
-    <a href="menu.html?lloji=Afatshkurter">Afatshkurte</a>
-    <a href="menu.html?lloji=Afatgjate">Afatgjate</a>
-      <label for="qyteti">Qyteti</label>
-      <input type="text" id="qyteti" name="Vendodhja" placeholder="Ku do te qendrosh?">
-      <label for="data e hyrjes">Data e hyrjes</label>
-      <input type="date" id="data" name="data" placeholder="Data e hyrjes">
-      <label for="data e daljes">Data e daljes<!--  --></label>
-      <input type="date" id="data" name="data" placeholder="Data e daljes">
-      <label for="Numri i personave">Numri i personave</label>
-      <input type="number" id="Numri i personave" name="Numri i personave" min="1">
-      <button type="submit">Kerko</button>
-  </div>
-</section>
-<section>
-      <div>
-        <h2>Qëndrime të përzgjedhura</h2>
-        <button type="button" id="prevBtn">Mbrapa</button>
-        <button type="button" id="nextBtn">Para</button>
-      </div>
-<section>
+  <header>
+    <a href="index.html" class="logo">Streha<span>.</span></a>
 
-<div class="slider">
-        <article>
-          <a href="">
-            <img src="image" alt="Postimi1">
-            <h3>Alpine Cabin · Junik</h3>
-            <p>Cmimi / natë · x mysafirë · Description</p>
-          </a>
-        </article>
-                <article>
-          <a href="">
-            <img src="image2" alt="Postimi2">
-            <h3>Apartament · Fushe Kosove</h3>
-            <p>Cmimi / natë · x mysafirë · Description</p>
-          </a>
-        </article>
-                <article>
-          <a href="">
-            <img src="image3" alt="Postimi3">
-            <h3>Stan · Ieshtedim</h3>
-            <p>Cmimi / natë · x mysafirë · Description</p>
-          </a>
-        </article>
-        <section>
-      <h2>Dëshironi të bëheni mikpritës?</h2>
-      <p>Ktheni hapësirën tuaj të lirë në të ardhura shtesë. Listoni shtëpinë, apartamentin apo kabinën tuaj në Streha. dhe mirëprisni udhëtarë nga e gjithë bota.</p>
-      <div>
-        <a href="regjistrohu.html?roli=mikprites">Listo pronën tënde</a>
-        <a href="menu.html">Mëso më shumë</a>
-      </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Ballina</a></li>
+            <li><a href="menu.html">Njoftimet</a></li>
+            <li><a href="hyr.html">Hyr</a></li>
+            <li><a href="regjistrohu.html" class="nav-cta">Regjistrohu</a></li>
+        </ul>
+    </nav>
+  </header>
+
+<main>
+
+    <section class="hero">
+
+        <h1>Gjej vendin e duhur<span> për ty!</span></h1>
+
+        <p>
+            Qëndrime afatshkurtra dhe afatgjata,
+            në Kosovë, Shqipëri dhe rajon.
+        </p>
+
+        <div class="hero-image placeholder" aria-hidden="true"></div>
+
     </section>
-    
-  </main>
-  <footer>
-    <p> 2026 Streha. Të gjitha të drejtat e rezervuara.</p>
+
+    <section class="search-section">
+
+        <form class="search" action="menu.html" method="get">
+
+ 
+
+            <div class="field">
+                <label for="qyteti">Ku?</label>
+                <input type="text" id="Ku" name="Ku" placeholder="p.sh. Prishtinë">
+            </div>
+
+            <div class="field">
+                <label for="nga">Kur?</label>
+                <input type="date" id="Kur" name="Kur">
+            </div>
+
+            <div class="field">
+                <label for="deri">Deri?</label>
+                <input type="date" id="deri" name="deri">
+            </div>
+
+            <div class="field">
+                <label for="personat">Kush?</label>
+                <input type="number" id="Kush" name="Kush" min="1" placeholder="Sa persona">
+            </div>
+
+            <button type="submit" class="btn">Kërko</button>
+
+        </form>
+
+    </section>
+
+    <section class="featured">
+
+        <div class="section-head">
+            <h2>Të zgjedhura për ty</h2>
+
+            <div class="section-actions">
+                <a href="menu.html">Shiko të gjitha</a>
+
+                <div class="slider-controls">
+                    <button type="button" id="prevBtn" aria-label="Para">&larr;</button>
+                    <button type="button" id="nextBtn" aria-label="Pas">&rarr;</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider">
+
+            <article class="card">
+                <a href="menu.html">
+                    <div class="card-img placeholder"></div>
+                    <span class="card-tag">Afatshkurtër</span>
+                    <h3>Apartament në qendër</h3>
+                    <p>Prishtinë &middot; €35 / natë</p>
+                </a>
+            </article>
+
+            <article class="card">
+                <a href="menu.html">
+                    <div class="card-img placeholder"></div>
+                    <span class="card-tag">Afatgjatë</span>
+                    <h3>Banesë me dy dhoma</h3>
+                    <p>Tiranë &middot; €320 / muaj</p>
+                </a>
+            </article>
+
+            <article class="card">
+                <a href="menu.html">
+                    <div class="card-img placeholder"></div>
+                    <span class="card-tag">Afatshkurtër</span>
+                    <h3>Shtëpi e vjetër me oborr</h3>
+                    <p>Prizren &middot; €48 / natë</p>
+                </a>
+            </article>
+
+            <article class="card">
+                <a href="menu.html">
+                    <div class="card-img placeholder"></div>
+                    <span class="card-tag">Afatshkurtër</span>
+                    <h3>Kabinë në mal</h3>
+                    <p>Bjeshkët e Nemuna &middot; €60 / natë</p>
+                </a>
+            </article>
+
+            <article class="card">
+                <a href="menu.html">
+                    <div class="card-img placeholder"></div>
+                    <span class="card-tag">Afatgjatë</span>
+                    <h3>Studio pranë universitetit</h3>
+                    <p>Prishtinë &middot; €250 / muaj</p>
+                </a>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="how-it-works">
+
+        <h2>Si funksionon</h2>
+
+        <div class="steps">
+
+            <article>
+                <span>01</span>
+                <h3>Kërko</h3>
+                <p>Shkruaj qytetin, datat dhe numrin e personave për të gjetur qëndrimin që të duhet.</p>
+            </article>
+
+            <article>
+                <span>02</span>
+                <h3>Zgjidh</h3>
+                <p>Krahaso njoftimet, shiko detajet dhe zgjidh vendin që të përshtatet më shumë.</p>
+            </article>
+
+            <article>
+                <span>03</span>
+                <h3>Rezervo</h3>
+                <p>Kontakto mikpritësin dhe konfirmo qëndrimin tënd, afatshkurtër apo afatgjatë.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="host">
+
+        <h2>Dëshiron të bëhesh mikpritës?</h2>
+
+        <p>
+            Kthe hapësirën tënde të lirë në të ardhura shtesë.
+            Listo shtëpinë, apartamentin apo kabinën tënde
+            në Streha.
+        </p>
+
+        <div class="host-links">
+
+            <a href="regjistrohu.html?roli=mikprites">
+                Listo pronën tënde
+            </a>
+
+            <a href="menu.html">
+                Mëso më shumë
+            </a>
+
+        </div>
+
+        <div class="host-image placeholder" aria-hidden="true"></div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>Streha.</p>
+
+    <p>&copy; 2026 Streha. Të gjitha të drejtat e rezervuara.</p>
+
     <p>Hektor Kuqi, Lorik Shala</p>
+
     <p>Kontakto: streha@support.com</p>
-  </footer>
+
+</footer>
+
 </body>
 </html>
