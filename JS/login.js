@@ -1,27 +1,11 @@
-/* =========================================================
-   Streha – login.js
-   1) StrehaAuth: ndihmës të përbashkët (validim, mesazhe,
-      Shfaq/Fshih fjalëkalimin, API demo). register.js i
-      përdor të njëjtët, ndaj register.html e ngarkon këtë
-      skedar para register.js.
-   2) Logjika e faqes login.html (vetëm nëse #loginForm ekziston).
-
-   KUJDES: nuk ka ende server. authApi më poshtë vetëm
-   simulon përgjigjen. Kur të keni backend, zëvendësoni
-   trupin e funksioneve me fetch() te endpoint-et tuaja.
-   ========================================================= */
-
 const StrehaAuth = (() => {
 
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-    /* ---------- API (demo) ---------- */
     const authApi = {
-        // TODO backend: return fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(r => r.json());
         login(data) {
             return fakeRequest({ ok: true, user: { email: data.email } });
         },
-        // TODO backend: POST /api/auth/register  (data.role = 'guest' | 'host')
         register(data) {
             return fakeRequest({ ok: true, user: { email: data.email, role: data.role } });
         }
@@ -31,20 +15,18 @@ const StrehaAuth = (() => {
         return new Promise(resolve => setTimeout(() => resolve(result), 700));
     }
 
-    /* ---------- localStorage i sigurt ---------- */
     const storage = {
         get(key) {
             try { return localStorage.getItem(key); } catch (e) { return null; }
         },
         set(key, value) {
-            try { localStorage.setItem(key, value); } catch (e) { /* injoro */ }
+            try { localStorage.setItem(key, value); } catch (e) {}
         },
         remove(key) {
-            try { localStorage.removeItem(key); } catch (e) { /* injoro */ }
+            try { localStorage.removeItem(key); } catch (e) {}
         }
     };
 
-    /* ---------- validuesit: kthejnë '' nëse është në rregull ---------- */
     const validators = {
         required(value, label) {
             return value.trim() ? '' : `${label} është i detyrueshëm.`;
@@ -76,7 +58,6 @@ const StrehaAuth = (() => {
         }
     };
 
-    /* ---------- shfaqja e gabimeve në fusha ---------- */
     function setFieldError(input, message) {
         const field = input.closest('.auth-field');
         const errorEl = document.getElementById(input.id + 'Error');
@@ -97,13 +78,11 @@ const StrehaAuth = (() => {
         input.removeAttribute('aria-invalid');
     }
 
-    /* ---------- mesazhi i madh sipër formës ---------- */
     function showAlert(el, type, message) {
         if (!el) return;
         el.dataset.type = type;
         el.textContent = message;
         el.hidden = false;
-        // rinis animacionin
         el.style.animation = 'none';
         void el.offsetWidth;
         el.style.animation = '';
@@ -120,7 +99,6 @@ const StrehaAuth = (() => {
         el.classList.add('auth-shake');
     }
 
-    /* ---------- Shfaq / Fshih fjalëkalimin ---------- */
     function initPasswordToggles(root = document) {
         root.querySelectorAll('.auth-toggle[data-toggle-for]').forEach(btn => {
             const input = document.getElementById(btn.dataset.toggleFor);
@@ -136,7 +114,6 @@ const StrehaAuth = (() => {
         });
     }
 
-    /* ---------- butoni gjatë "dërgimit" ---------- */
     function setLoading(button, loading, idleText) {
         button.disabled = loading;
         button.classList.toggle('is-loading', loading);
@@ -151,10 +128,6 @@ const StrehaAuth = (() => {
     };
 })();
 
-
-/* =========================================================
-   Faqja e hyrjes
-   ========================================================= */
 (() => {
     const form = document.getElementById('loginForm');
     if (!form) return;
@@ -173,7 +146,6 @@ const StrehaAuth = (() => {
 
     initPasswordToggles(form);
 
-    /* Më mbaj mend: plotëso email-in nga vizita e kaluar */
     const savedEmail = storage.get(REMEMBER_KEY);
     if (savedEmail) {
         email.value = savedEmail;
@@ -186,7 +158,6 @@ const StrehaAuth = (() => {
         }
     });
 
-    /* validimi gjatë shkrimit – vetëm pasi fusha është prekur */
     const checks = {
         loginEmail: () => validators.email(email.value),
         loginPassword: () => (password.value ? '' : 'Shkruaj fjalëkalimin.')
