@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hyr në llogarinë tënde në Streha.">
+  <title>Hyr - Streha</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/login.css">
+  <script src="../JS/login.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+  <header>
+    <a href="index.html" class="logo">Streha<span>.</span></a>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Ballina</a></li>
+            <li><a href="listing.html">Njoftimet</a></li>
+            <li><a href="login.html" aria-current="page">Hyr</a></li>
+            <li><a href="register.html" class="nav-cta">Regjistrohu</a></li>
+        </ul>
+    </nav>
+  </header>
+
+<main class="auth-main">
+
+    <div class="auth-shell">
+
+        <aside class="auth-visual placeholder" aria-hidden="true">
+            <div class="auth-visual-inner">
+                <span class="auth-visual-tag">Afatshkurtër &middot; Afatgjatë</span>
+                <p class="auth-visual-quote">&ldquo;Një çelës, shumë vende për t'u ndjerë si në shtëpi.&rdquo;</p>
+                <p class="auth-visual-note">Prishtinë &middot; Tiranë &middot; Prizren &middot; Bjeshkët e Nemuna</p>
+            </div>
+        </aside>
+
+        <section class="auth-card" aria-labelledby="login-title">
+
+            <h1 id="login-title">Mirë se u ktheve<span>.</span></h1>
+            <p class="auth-lead">Hyr për të parë rezervimet, vendet e ruajtura dhe mesazhet me mikpritësit.</p>
+
+            <div class="auth-alert" id="loginAlert" role="status" aria-live="polite" hidden></div>
+
+            <form class="auth-form" id="loginForm" novalidate>
+
+                <div class="auth-field">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="emri@shembull.com" required>
+                    <p class="auth-error" id="loginEmailError"></p>
+                </div>
+
+                <div class="auth-field">
+                    <div class="auth-label-row">
+                        <label for="loginPassword">Fjalëkalimi</label>
+                        <a href="#" class="auth-link-small" id="forgotLink">Ke harruar fjalëkalimin?</a>
+                    </div>
+                    <div class="auth-password">
+                        <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Fjalëkalimi yt" required>
+                        <button type="button" class="auth-toggle" data-toggle-for="loginPassword" aria-label="Shfaq fjalëkalimin" aria-pressed="false">Shfaq</button>
+                    </div>
+                    <p class="auth-error" id="loginPasswordError"></p>
+                </div>
+
+                <label class="auth-check">
+                    <input type="checkbox" id="rememberMe" name="remember">
+                    <span>Më mbaj mend në këtë pajisje</span>
+                </label>
+
+                <button type="submit" class="btn auth-submit" id="loginSubmit">Hyr</button>
+
+            </form>
+
+            <div class="auth-or"><span>ose</span></div>
+
+            <button type="button" class="auth-social" id="googleBtn">
+                <span class="auth-social-mark" aria-hidden="true">G</span>
+                Vazhdo me Google
+            </button>
+
+            <p class="auth-switch">
+                Nuk ke llogari? <a href="register.html">Krijo një tani</a>
+            </p>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p>Streha.</p>
+
+    <p>&copy; 2026 Streha. Të gjitha të drejtat e rezervuara.</p>
+
+    <p>Hektor Kuqi, Lorik Shala</p>
+
+    <p>Kontakto: streha@support.com</p>
+
+</footer>
+
+</body>
+</html>
