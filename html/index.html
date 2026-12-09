@@ -17,9 +17,9 @@
     <nav>
         <ul>
             <li><a href="index.html">Ballina</a></li>
-            <li><a href="menu.html">Njoftimet</a></li>
-            <li><a href="hyr.html">Hyr</a></li>
-            <li><a href="regjistrohu.html" class="nav-cta">Regjistrohu</a></li>
+            <li><a href="listing.html">Njoftimet</a></li>
+            <li><a href="login.html">Hyr</a></li>
+            <li><a href="register.html" class="nav-cta">Regjistrohu</a></li>
         </ul>
     </nav>
   </header>
@@ -41,27 +41,27 @@
 
     <section class="search-section">
 
-        <form class="search" action="menu.html" method="get">
+        <form class="search" action="listing.html" method="get">
 
  
 
             <div class="field">
-                <label for="qyteti">Ku?</label>
+                <label for="Ku">Ku?</label>
                 <input type="text" id="Ku" name="Ku" placeholder="p.sh. Prishtinë">
             </div>
 
             <div class="field">
-                <label for="nga">Kur?</label>
+                <label for="Kur">Kur?</label>
                 <input type="date" id="Kur" name="Kur">
             </div>
 
             <div class="field">
-                <label for="deri">Deri?</label>
-                <input type="date" id="deri" name="deri">
+                <label for="Deri">Deri?</label>
+                <input type="date" id="Deri" name="Deri">
             </div>
 
             <div class="field">
-                <label for="personat">Kush?</label>
+                <label for="Kush">Kush?</label>
                 <input type="number" id="Kush" name="Kush" min="1" placeholder="Sa persona">
             </div>
 
@@ -77,7 +77,7 @@
             <h2>Të zgjedhura për ty</h2>
 
             <div class="section-actions">
-                <a href="menu.html">Shiko të gjitha</a>
+                <a href="listing.html">Shiko të gjitha</a>
 
                 <div class="slider-controls">
                     <button type="button" id="prevBtn" aria-label="Para">&larr;</button>
@@ -89,7 +89,7 @@
         <div class="slider">
 
             <article class="card">
-                <a href="menu.html">
+                <a href="listing.html?id=1">
                     <div class="card-img placeholder"></div>
                     <span class="card-tag">Afatshkurtër</span>
                     <h3>Apartament në qendër</h3>
@@ -98,7 +98,7 @@
             </article>
 
             <article class="card">
-                <a href="menu.html">
+                <a href="listing.html?id=2">
                     <div class="card-img placeholder"></div>
                     <span class="card-tag">Afatgjatë</span>
                     <h3>Banesë me dy dhoma</h3>
@@ -107,7 +107,7 @@
             </article>
 
             <article class="card">
-                <a href="menu.html">
+                <a href="listing.html?id=3">
                     <div class="card-img placeholder"></div>
                     <span class="card-tag">Afatshkurtër</span>
                     <h3>Shtëpi e vjetër me oborr</h3>
@@ -116,7 +116,7 @@
             </article>
 
             <article class="card">
-                <a href="menu.html">
+                <a href="listing.html?id=4">
                     <div class="card-img placeholder"></div>
                     <span class="card-tag">Afatshkurtër</span>
                     <h3>Kabinë në mal</h3>
@@ -125,7 +125,7 @@
             </article>
 
             <article class="card">
-                <a href="menu.html">
+                <a href="listing.html?id=5">
                     <div class="card-img placeholder"></div>
                     <span class="card-tag">Afatgjatë</span>
                     <h3>Studio pranë universitetit</h3>
@@ -137,11 +137,11 @@
 
     </section>
 
-    <section class="how-it-works">
+    <section class="about-us">
 
-        <h2>Rreth nesh!</h2>
+        <h2>Rreth nesh</h2>
 
-        <div class="steps">
+        <div class="divider">
 
             <article>
                 
@@ -178,11 +178,11 @@
 
         <div class="host-links">
 
-            <a href="regjistrohu.html?roli=mikprites">
+            <a href="register.html?roli=mikprites">
                 Listo pronën tënde
             </a>
 
-            <a href="menu.html">
+            <a href="listing.html">
                 Mëso më shumë
             </a>
 
