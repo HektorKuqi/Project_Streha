@@ -54,14 +54,6 @@ p {
     cursor: pointer;
 }
 
-.btn-outline {
-    background: transparent;
-    color: var(--primary);
-    border: 1px solid var(--primary);
-    padding: 12px 20px;
-    border-radius: 8px;
-}
-
 button {
     font: inherit;
     cursor: pointer;
@@ -133,13 +125,14 @@ nav .nav-cta:hover {
 }
 .hero h1 {
     font-size: clamp(38px, 5vw, 52px);
-    max-width: 500px;
+    max-width: 800px;
     line-height: 1.05;
     margin-bottom: 20px;
+    text-wrap: balance;
 }
 
 .hero p {
-    max-width: 390px;
+    max-width: 500px;
     font-size: 15px;
     color: #D5E1DC;
 }
@@ -183,27 +176,6 @@ nav .nav-cta:hover {
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
 }
 
-.search-tabs {
-    width: 100%;
-
-    display: flex;
-    gap: 25px;
-
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 12px;
-}
-
-.search-tabs a {
-    font-size: 13px;
-    color: #777;
-    padding-bottom: 8px;
-}
-
-.search-tabs a:first-child {
-    color: var(--ink);
-    border-bottom: 2px solid var(--accent);
-}
-
 .field {
     flex: 1;
     min-width: 120px;
@@ -217,7 +189,7 @@ nav .nav-cta:hover {
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;
-    color: var(--accent);
+    color: var(--primary);
     text-transform: uppercase;
 }
 
@@ -229,6 +201,7 @@ nav .nav-cta:hover {
 
     border: none;
     outline: none;
+    
 
     background: transparent;
     color: var(--ink);
@@ -355,48 +328,39 @@ nav .nav-cta:hover {
 
 .card p {
     font-size: 12px;
-    color: #777;
+    color: #5C594F;
 }
 
-.how-it-works {
+.about-us {
     max-width: 1200px;
     margin: 60px auto 80px;
 }
 
-.how-it-works h2 {
+.about-us h2 {
     font-size: 30px;
     margin-bottom: 28px;
 }
 
-.steps {
+.divider {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 35px;
 }
 
-.steps article {
-    border-top: 1px solid #777;
+.divider article {
+    border-top: 1px solid #5C594F;
     padding-top: 15px;
 }
 
-.steps span {
-    display: block;
 
-    font-family: Georgia, serif;
-    font-size: 30px;
-    color: var(--accent);
-
-    margin-bottom: 8px;
-}
-
-.steps h3 {
+.divider h3 {
     font-size: 17px;
     margin-bottom: 7px;
 }
 
-.steps p {
+.divider p {
     font-size: 12px;
-    color: #777;
+    color: #5C594F;
 }
 
 .host {
@@ -422,7 +386,7 @@ nav .nav-cta:hover {
 
 .host p {
     font-size: 13px;
-    color: #777;
+    color: #5C594F;
     margin-bottom: 20px;
 }
 
@@ -477,10 +441,10 @@ footer p {
     color: #D5E1DC;
 }
 
-@media (max-width: 950px) {
+@media (max-width: 1250px) {
 
     .featured,
-    .how-it-works,
+    .about-us,
     .host {
         margin-left: 5.4%;
         margin-right: 5.4%;
@@ -555,7 +519,7 @@ footer p {
     }
 
     .section-head h2,
-    .how-it-works h2 {
+    .about-us h2 {
         font-size: 25px;
     }
 
@@ -563,7 +527,7 @@ footer p {
         flex: 0 0 80%;
     }
 
-    .steps {
+    .divider {
         grid-template-columns: 1fr;
         gap: 25px;
     }
