@@ -1,11 +1,281 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sq">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Krijo llogari në Streha si mysafir ose si mikpritës.">
+  <title>Regjistrohu - Streha</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/login.css">
+  <link rel="stylesheet" href="../CSS/register.css">
+  <script src="../JS/login.js" defer></script>
+  <script src="../JS/register.js" defer></script>
 </head>
-<body>
-    
+
+<body class="auth-page">
+
+  <header>
+    <a href="index.html" class="logo">Streha<span>.</span></a>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Ballina</a></li>
+            <li><a href="listing.html">Njoftimet</a></li>
+            <li><a href="login.html">Hyr</a></li>
+            <li><a href="register.html" class="nav-cta" aria-current="page">Regjistrohu</a></li>
+        </ul>
+    </nav>
+  </header>
+
+<main class="auth-main">
+
+    <div class="auth-shell register-shell" data-role="guest">
+
+        <aside class="auth-visual register-visual placeholder">
+
+            <div class="register-panel" data-panel="guest">
+                <span class="auth-visual-tag">Për mysafirët</span>
+                <h2>Një llogari, çdo qëndrim.</h2>
+                <ul class="register-perks">
+                    <li>Ruaj vendet që të pëlqejnë dhe krahasoji më vonë.</li>
+                    <li>Rezervo për një natë apo për disa muaj.</li>
+                    <li>Bisedo direkt me mikpritësin para se të vish.</li>
+                </ul>
+            </div>
+
+            <div class="register-panel" data-panel="host" hidden>
+                <span class="auth-visual-tag">Bëhu mikpritës</span>
+                <h2>Hapësira jote, të ardhura të reja.</h2>
+                <ol class="register-steps">
+                    <li><span><strong>Krijo llogarinë</strong> e mikpritësit, sot.</span></li>
+                    <li><span><strong>Shto pronën</strong> me foto, çmim dhe rregulla.</span></li>
+                    <li><span><strong>Prit mysafirët</strong> dhe menaxho rezervimet.</span></li>
+                </ol>
+                <p class="register-panel-note">Listimi i pronave hapet së shpejti. Regjistrohu tani që të jesh ndër të parët.</p>
+            </div>
+
+        </aside>
+
+        <section class="auth-card register-card" aria-labelledby="register-title">
+
+            <h1 id="register-title">Krijo llogarinë<span>.</span></h1>
+            <p class="auth-lead">Zgjidh si dëshiron ta përdorësh Strehën. Mund ta ndryshosh më vonë.</p>
+
+            <div class="register-tabs" role="tablist" aria-label="Lloji i llogarisë">
+                <button type="button" class="register-tab" role="tab" id="tabGuest"
+                        aria-controls="guestForm" aria-selected="true" data-role="guest">
+                    <span class="register-tab-title">Mysafir</span>
+                    <span class="register-tab-sub">Dua të qëndroj</span>
+                </button>
+                <button type="button" class="register-tab" role="tab" id="tabHost"
+                        aria-controls="hostForm" aria-selected="false" tabindex="-1" data-role="host">
+                    <span class="register-tab-title">Bëhu mikpritës</span>
+                    <span class="register-tab-sub">Dua të listoj pronë</span>
+                </button>
+                <span class="register-tab-indicator" aria-hidden="true"></span>
+            </div>
+
+            <div class="auth-alert" id="registerAlert" role="status" aria-live="polite" hidden></div>
+
+            <form class="auth-form register-form" id="guestForm" role="tabpanel"
+                  aria-labelledby="tabGuest" data-role="guest" novalidate>
+
+                <div class="auth-row">
+                    <div class="auth-field">
+                        <label for="guestFirst">Emri</label>
+                        <input type="text" id="guestFirst" name="firstName" autocomplete="given-name" data-check="name" data-label="Emri">
+                        <p class="auth-error" id="guestFirstError"></p>
+                    </div>
+                    <div class="auth-field">
+                        <label for="guestLast">Mbiemri</label>
+                        <input type="text" id="guestLast" name="lastName" autocomplete="family-name" data-check="name" data-label="Mbiemri">
+                        <p class="auth-error" id="guestLastError"></p>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="guestEmail">Email</label>
+                    <input type="email" id="guestEmail" name="email" autocomplete="email" placeholder="emri@shembull.com" data-check="email">
+                    <p class="auth-error" id="guestEmailError"></p>
+                </div>
+
+                <div class="auth-field">
+                    <label for="guestPhone">Telefoni</label>
+                    <div class="register-phone">
+                        <select id="guestCode" name="countryCode" aria-label="Prefiksi i shtetit">
+                            <option value="+383" selected>XK +383</option>
+                            <option value="+355">AL +355</option>
+                            <option value="+389">MK +389</option>
+                            <option value="+382">ME +382</option>
+                            <option value="+49">DE +49</option>
+                            <option value="+41">CH +41</option>
+                            <option value="+43">AT +43</option>
+                            <option value="+44">UK +44</option>
+                            <option value="+1">US +1</option>
+                        </select>
+                        <input type="tel" id="guestPhone" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="49 123 456" data-check="phone">
+                    </div>
+                    <p class="auth-error" id="guestPhoneError"></p>
+                </div>
+
+                <div class="auth-field">
+                    <label for="guestPassword">Fjalëkalimi</label>
+                    <div class="auth-password">
+                        <input type="password" id="guestPassword" name="password" autocomplete="new-password" placeholder="Të paktën 8 karaktere" data-check="password">
+                        <button type="button" class="auth-toggle" data-toggle-for="guestPassword" aria-label="Shfaq fjalëkalimin" aria-pressed="false">Shfaq</button>
+                    </div>
+                    <div class="register-strength" data-strength-for="guestPassword" data-level="0">
+                        <div class="register-strength-bar"><span></span><span></span><span></span><span></span></div>
+                        <p class="register-strength-text" aria-live="polite">Përdor shkronja, numra dhe një simbol.</p>
+                    </div>
+                    <p class="auth-error" id="guestPasswordError"></p>
+                </div>
+
+                <div class="auth-field">
+                    <label for="guestConfirm">Konfirmo fjalëkalimin</label>
+                    <div class="auth-password">
+                        <input type="password" id="guestConfirm" name="confirmPassword" autocomplete="new-password" data-check="confirm" data-match="guestPassword">
+                        <button type="button" class="auth-toggle" data-toggle-for="guestConfirm" aria-label="Shfaq fjalëkalimin" aria-pressed="false">Shfaq</button>
+                    </div>
+                    <p class="auth-error" id="guestConfirmError"></p>
+                </div>
+
+                <div class="auth-field register-terms">
+                    <label class="auth-check">
+                        <input type="checkbox" id="guestTerms" name="terms" data-check="terms">
+                        <span>Pranoj <a href="#" class="register-terms-link">Kushtet e përdorimit</a> dhe <a href="#" class="register-terms-link">Politikën e privatësisë</a>.</span>
+                    </label>
+                    <p class="auth-error" id="guestTermsError"></p>
+                </div>
+
+                <button type="submit" class="btn auth-submit" data-idle="Krijo llogarinë">Krijo llogarinë</button>
+
+                <p class="auth-switch">Ke tashmë llogari? <a href="login.html">Hyr këtu</a></p>
+            </form>
+
+            <form class="auth-form register-form" id="hostForm" role="tabpanel"
+                  aria-labelledby="tabHost" data-role="host" novalidate hidden>
+
+                <p class="register-host-intro">
+                    Mirë se vjen! Si mikpritës do të mund të listosh banesën, shtëpinë apo kabinën tënde
+                    dhe të presësh mysafirë për qëndrime të shkurtra ose të gjata.
+                </p>
+
+                <div class="auth-row">
+                    <div class="auth-field">
+                        <label for="hostFirst">Emri</label>
+                        <input type="text" id="hostFirst" name="firstName" autocomplete="given-name" data-check="name" data-label="Emri">
+                        <p class="auth-error" id="hostFirstError"></p>
+                    </div>
+                    <div class="auth-field">
+                        <label for="hostLast">Mbiemri</label>
+                        <input type="text" id="hostLast" name="lastName" autocomplete="family-name" data-check="name" data-label="Mbiemri">
+                        <p class="auth-error" id="hostLastError"></p>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="hostEmail">Email</label>
+                    <input type="email" id="hostEmail" name="email" autocomplete="email" placeholder="emri@shembull.com" data-check="email">
+                    <p class="auth-error" id="hostEmailError"></p>
+                </div>
+
+                <div class="auth-field">
+                    <label for="hostPhone">Telefoni</label>
+                    <div class="register-phone">
+                        <select id="hostCode" name="countryCode" aria-label="Prefiksi i shtetit">
+                            <option value="+383" selected>XK +383</option>
+                            <option value="+355">AL +355</option>
+                            <option value="+389">MK +389</option>
+                            <option value="+382">ME +382</option>
+                            <option value="+49">DE +49</option>
+                            <option value="+41">CH +41</option>
+                            <option value="+43">AT +43</option>
+                            <option value="+44">UK +44</option>
+                            <option value="+1">US +1</option>
+                        </select>
+                        <input type="tel" id="hostPhone" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="49 123 456" data-check="phone">
+                    </div>
+                    <p class="auth-error" id="hostPhoneError"></p>
+                </div>
+
+                <div class="auth-row">
+                    <div class="auth-field">
+                        <label for="hostProperty">Emri i pronës <span class="auth-optional">(opsional)</span></label>
+                        <input type="text" id="hostProperty" name="propertyName" placeholder="p.sh. Kabina në mal">
+                        <p class="auth-error" id="hostPropertyError"></p>
+                    </div>
+                    <div class="auth-field">
+                        <label for="hostCity">Qyteti / vendi</label>
+                        <input type="text" id="hostCity" name="city" autocomplete="address-level2" placeholder="p.sh. Prizren" list="cityList" data-check="required" data-label="Qyteti">
+                        <p class="auth-error" id="hostCityError"></p>
+                    </div>
+                </div>
+
+                <datalist id="cityList">
+                    <option value="Prishtinë"></option>
+                    <option value="Prizren"></option>
+                    <option value="Pejë"></option>
+                    <option value="Gjakovë"></option>
+                    <option value="Junik"></option>
+                    <option value="Tiranë"></option>
+                    <option value="Durrës"></option>
+                    <option value="Sarandë"></option>
+                    <option value="Shkodër"></option>
+                </datalist>
+
+                <div class="auth-field">
+                    <label for="hostPassword">Fjalëkalimi</label>
+                    <div class="auth-password">
+                        <input type="password" id="hostPassword" name="password" autocomplete="new-password" placeholder="Të paktën 8 karaktere" data-check="password">
+                        <button type="button" class="auth-toggle" data-toggle-for="hostPassword" aria-label="Shfaq fjalëkalimin" aria-pressed="false">Shfaq</button>
+                    </div>
+                    <div class="register-strength" data-strength-for="hostPassword" data-level="0">
+                        <div class="register-strength-bar"><span></span><span></span><span></span><span></span></div>
+                        <p class="register-strength-text" aria-live="polite">Përdor shkronja, numra dhe një simbol.</p>
+                    </div>
+                    <p class="auth-error" id="hostPasswordError"></p>
+                </div>
+
+                <div class="auth-field">
+                    <label for="hostConfirm">Konfirmo fjalëkalimin</label>
+                    <div class="auth-password">
+                        <input type="password" id="hostConfirm" name="confirmPassword" autocomplete="new-password" data-check="confirm" data-match="hostPassword">
+                        <button type="button" class="auth-toggle" data-toggle-for="hostConfirm" aria-label="Shfaq fjalëkalimin" aria-pressed="false">Shfaq</button>
+                    </div>
+                    <p class="auth-error" id="hostConfirmError"></p>
+                </div>
+
+                <div class="auth-field register-terms">
+                    <label class="auth-check">
+                        <input type="checkbox" id="hostTerms" name="terms" data-check="terms">
+                        <span>Pranoj <a href="#" class="register-terms-link">Kushtet për mikpritësit</a> dhe <a href="#" class="register-terms-link">Politikën e privatësisë</a>.</span>
+                    </label>
+                    <p class="auth-error" id="hostTermsError"></p>
+                </div>
+
+                <button type="submit" class="btn auth-submit register-submit-host" data-idle="Bëhu mikpritës">Bëhu mikpritës</button>
+
+                <p class="auth-switch">Ke tashmë llogari? <a href="login.html">Hyr këtu</a></p>
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <p>Streha.</p>
+
+    <p>&copy; 2026 Streha. Të gjitha të drejtat e rezervuara.</p>
+
+    <p>Hektor Kuqi, Lorik Shala</p>
+
+    <p>Kontakto: streha@support.com</p>
+
+</footer>
+
 </body>
 </html>
