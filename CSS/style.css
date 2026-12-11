@@ -100,6 +100,12 @@ nav a {
     color: var(--white);
 }
 
+/* vija e artë nën faqen ku je */
+nav a[aria-current="page"]:not(.nav-cta) {
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 3px;
+}
+
 .nav-cta {
     background: var(--bg);
     color: var(--primary);
@@ -249,62 +255,30 @@ nav .nav-cta:hover {
     text-decoration: underline;
 }
 
-.slider-controls {
-    display: flex;
-    gap: 10px;
-}
-
-.slider-controls button {
-    width: 38px;
-    height: 38px;
-
-    border-radius: 50%;
-    border: 1px solid var(--ink);
-
-    background: transparent;
-    color: var(--ink);
-}
-
-#nextBtn {
-    background: var(--primary);
-    color: var(--white);
-    border-color: var(--primary);
-}
-
-.slider {
-    display: flex;
-    gap: 25px;
-    overflow-x: auto;
-
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-}
-
-.slider::-webkit-scrollbar {
-    display: none;
+/* njoftimet: 2 rreshta me nga 3 */
+.listings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 260px));
+    gap: 32px 28px;
+    justify-content: center;
 }
 
 .card {
-    flex: 1 0 calc((100% - 50px) / 3);
     min-width: 0;
     position: relative;
-
-    scroll-snap-align: start;
 }
 
 .card a {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
-.card img,
-.card-img {
+.card .card-img {
     width: 100%;
-    height: 230px;
-
-    object-fit: cover;
+    aspect-ratio: 1 / 1;
     border-radius: 10px;
-
-    margin-bottom: 12px;
+    background: #D9D2C3;
 }
 
 .card-tag {
@@ -318,17 +292,23 @@ nav .nav-cta:hover {
     padding: 5px 10px;
     border-radius: 20px;
 
-    font-size: 10px;
+    font-size: 11px;
 }
 
 .card h3 {
-    font-size: 17px;
-    margin-bottom: 4px;
+    font-size: 18px;
+    margin-top: 6px;
 }
 
 .card p {
-    font-size: 12px;
+    font-size: 13px;
+    line-height: 1.4;
     color: #5C594F;
+}
+
+.card .card-price {
+    font-size: 14px;
+    color: var(--ink);
 }
 
 .about-us {
@@ -458,6 +438,10 @@ footer p {
         display: none;
     }
 
+    .listings {
+        grid-template-columns: repeat(2, minmax(0, 260px));
+    }
+
 }
 
 @media (max-width: 650px) {
@@ -523,8 +507,9 @@ footer p {
         font-size: 25px;
     }
 
-    .card {
-        flex: 0 0 80%;
+    .listings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
     }
 
     .divider {

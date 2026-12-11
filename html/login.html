@@ -27,66 +27,34 @@
 
 <main class="auth-main">
 
-    <div class="auth-shell">
+    <section class="auth-card">
 
-        <aside class="auth-visual placeholder" aria-hidden="true">
-            <div class="auth-visual-inner">
-                <span class="auth-visual-tag">Afatshkurtër &middot; Afatgjatë</span>
-                <p class="auth-visual-quote">&ldquo;Një çelës, shumë vende për t'u ndjerë si në shtëpi.&rdquo;</p>
-                <p class="auth-visual-note">Prishtinë &middot; Tiranë &middot; Prizren &middot; Bjeshkët e Nemuna</p>
+        <h1>Hyr<span>.</span></h1>
+        <p class="auth-lead">Hyr në llogarinë tënde të Strehës.</p>
+
+        <p class="auth-alert" id="loginAlert" hidden></p>
+
+        <form class="auth-form" id="loginForm" novalidate>
+
+            <div class="auth-field">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="emri@shembull.com">
+                <p class="auth-error" id="loginEmailError"></p>
             </div>
-        </aside>
 
-        <section class="auth-card" aria-labelledby="login-title">
+            <div class="auth-field">
+                <label for="loginPassword">Fjalëkalimi</label>
+                <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Fjalëkalimi yt">
+                <p class="auth-error" id="loginPasswordError"></p>
+            </div>
 
-            <h1 id="login-title">Mirë se u ktheve<span>.</span></h1>
-            <p class="auth-lead">Hyr për të parë rezervimet, vendet e ruajtura dhe mesazhet me mikpritësit.</p>
+            <button type="submit" class="btn auth-submit">Hyr</button>
 
-            <div class="auth-alert" id="loginAlert" role="status" aria-live="polite" hidden></div>
+        </form>
 
-            <form class="auth-form" id="loginForm" novalidate>
+        <p class="auth-switch">Nuk ke llogari? <a href="register.html">Regjistrohu</a></p>
 
-                <div class="auth-field">
-                    <label for="loginEmail">Email</label>
-                    <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="emri@shembull.com" required>
-                    <p class="auth-error" id="loginEmailError"></p>
-                </div>
-
-                <div class="auth-field">
-                    <div class="auth-label-row">
-                        <label for="loginPassword">Fjalëkalimi</label>
-                        <a href="#" class="auth-link-small" id="forgotLink">Ke harruar fjalëkalimin?</a>
-                    </div>
-                    <div class="auth-password">
-                        <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Fjalëkalimi yt" required>
-                        <button type="button" class="auth-toggle" data-toggle-for="loginPassword" aria-label="Shfaq fjalëkalimin" aria-pressed="false">Shfaq</button>
-                    </div>
-                    <p class="auth-error" id="loginPasswordError"></p>
-                </div>
-
-                <label class="auth-check">
-                    <input type="checkbox" id="rememberMe" name="remember">
-                    <span>Më mbaj mend në këtë pajisje</span>
-                </label>
-
-                <button type="submit" class="btn auth-submit" id="loginSubmit">Hyr</button>
-
-            </form>
-
-            <div class="auth-or"><span>ose</span></div>
-
-            <button type="button" class="auth-social" id="googleBtn">
-                <span class="auth-social-mark" aria-hidden="true">G</span>
-                Vazhdo me Google
-            </button>
-
-            <p class="auth-switch">
-                Nuk ke llogari? <a href="register.html">Krijo një tani</a>
-            </p>
-
-        </section>
-
-    </div>
+    </section>
 
 </main>
 
