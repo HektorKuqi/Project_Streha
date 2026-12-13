@@ -158,6 +158,11 @@ nav .nav-cta:hover {
 
 .placeholder {
     background: linear-gradient(135deg, #3E7B75, var(--accent));
+    overflow: hidden;
+}
+
+footer a {
+    text-decoration: underline;
 }
 
 .search-section {
@@ -225,9 +230,17 @@ nav .nav-cta:hover {
     align-self: end;
 }
 
+/* E njëjta gjerësi si header-i, search-i dhe footer-i:
+   5.4% nga anët, ose aq sa duhet që përmbajtja të mos kalojë 1200px. */
+.featured,
+.about-us,
+.host {
+    margin-left: max(5.4%, calc((100% - 1200px) / 2));
+    margin-right: max(5.4%, calc((100% - 1200px) / 2));
+}
+
 .featured {
-    max-width: 1200px;
-    margin: 60px auto 0;
+    margin-top: 60px;
     padding: 0 0 40px;
 }
 
@@ -255,12 +268,11 @@ nav .nav-cta:hover {
     text-decoration: underline;
 }
 
-/* njoftimet: 2 rreshta me nga 3 */
+/* listimet: 2 rreshta me nga 3, që mbushin gjithë gjerësinë */
 .listings {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 260px));
-    gap: 32px 28px;
-    justify-content: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 28px;
 }
 
 .card {
@@ -276,7 +288,7 @@ nav .nav-cta:hover {
 
 .card .card-img {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
     border-radius: 10px;
     background: #D9D2C3;
 }
@@ -312,8 +324,8 @@ nav .nav-cta:hover {
 }
 
 .about-us {
-    max-width: 1200px;
-    margin: 60px auto 80px;
+    margin-top: 60px;
+    margin-bottom: 80px;
 }
 
 .about-us h2 {
@@ -344,8 +356,8 @@ nav .nav-cta:hover {
 }
 
 .host {
-    max-width: 1200px;
-    margin: 0 auto 100px;
+    margin-top: 0;
+    margin-bottom: 100px;
 
     padding: 50px;
     background: #EEE7D7;
@@ -421,17 +433,6 @@ footer p {
     color: #D5E1DC;
 }
 
-@media (max-width: 1250px) {
-
-    .featured,
-    .about-us,
-    .host {
-        margin-left: 5.4%;
-        margin-right: 5.4%;
-    }
-
-}
-
 @media (max-width: 900px) {
 
     .hero-image {
@@ -439,7 +440,7 @@ footer p {
     }
 
     .listings {
-        grid-template-columns: repeat(2, minmax(0, 260px));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }
@@ -473,6 +474,17 @@ footer p {
 
     .search-section {
         margin: -40px 5% 0;
+    }
+
+    /* në telefon header-i ka 5% nga anët, kështu edhe pjesët e tjera */
+    .featured,
+    .about-us,
+    .host,
+    .host-steps,
+    .host-faq,
+    .host-cta {
+        margin-left: 5%;
+        margin-right: 5%;
     }
 
     .search {

@@ -1,18 +1,20 @@
-const slider = document.querySelector('.slider');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
+// ============================================================
+// script.js - kontrolli i formës së kërkimit
+// (përdoret në index.html dhe listings.html)
+// Nëse data "Deri" është para datës "Kur", forma nuk dërgohet.
+// ============================================================
 
-if (slider && prevBtn && nextBtn) {
-    const step = () => {
-        const card = slider.querySelector('.card');
-        return card ? card.offsetWidth + 25 : 300;
-    };
+const searchForm = document.querySelector('.search');
 
-    nextBtn.addEventListener('click', () => {
-        slider.scrollBy({ left: step(), behavior: 'smooth' });
-    });
+if (searchForm) {
+    searchForm.addEventListener('submit', function (event) {
+        const from = document.getElementById('Kur').value;
+        const to = document.getElementById('Deri').value;
 
-    prevBtn.addEventListener('click', () => {
-        slider.scrollBy({ left: -step(), behavior: 'smooth' });
+        // datat vijnë si tekst "2027-01-10", kështu që mund t'i krahasojmë direkt
+        if (from !== '' && to !== '' && to <= from) {
+            event.preventDefault();   // ndalo dërgimin e formës
+            alert('Data "Deri" duhet të jetë pas datës "Kur".');
+        }
     });
 }

@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Streha - gjej qëndrime afatshkurtra dhe afatgjata në Kosovë, Shqipëri dhe rajon.">
-  <title>Streha - Gjej vendin e duhur për ty</title>
+  <meta name="description" content="Streha - shiko detajet e listimit dhe rezervo qëndrimin tënd.">
+  <title>Listimi - Streha</title>
   <link rel="stylesheet" href="../CSS/style.css">
   <link rel="stylesheet" href="../CSS/listing.css">
-  <script src="../JS/script.js" defer></script>
+  <script src="../JS/data.js" defer></script>
+  <script src="../JS/listing.js" defer></script>
 </head>
 
 <body>
@@ -18,77 +19,81 @@
     <nav>
         <ul>
             <li><a href="index.html">Ballina</a></li>
-            <li><a href="listing.html" aria-current="page">Njoftimet</a></li>
+            <li><a href="listings.html" aria-current="page">Listimet</a></li>
             <li><a href="login.html">Hyr</a></li>
             <li><a href="register.html" class="nav-cta">Regjistrohu</a></li>
         </ul>
     </nav>
   </header>
 
-
-    
 <main class="listing-page">
 
-  <section class="listing-header">
-    <h1>Ereniku Alpine Cabin</h1>
-
+  <section class="not-found" id="notFound" hidden>
+    <h1>Listimi nuk u gjet.</h1>
+    <p>Mund të jetë fshirë, ose lidhja është e gabuar.</p>
+    <a href="listings.html" class="btn">Shiko të gjitha listimet</a>
   </section>
 
-  <section class="gallery">
-    <figure><div class="placeholder"></div></figure>
-    <figure><div class="placeholder"></div></figure>
-    <figure><div class="placeholder"></div></figure>
-    <figure><div class="placeholder"></div></figure>
-    <figure><div class="placeholder"></div></figure>
-  </section>
+  <div id="listingContent">
 
-  <div class="listing-body">
+    <a href="listings.html" class="back-link">&larr; Kthehu te listimet</a>
 
-    <article class="listing-info">
-      <h2>Juik, Kosovë</h2>
-      <p>Villë malore</p>
+    <section class="listing-header">
+      <h1 id="listingTitle">Duke u ngarkuar...</h1>
+    </section>
 
-      <hr>
+    <section class="gallery">
+      <figure><div class="placeholder"></div></figure>
+      <figure><div class="placeholder"></div></figure>
+      <figure><div class="placeholder"></div></figure>
+      <figure><div class="placeholder"></div></figure>
+      <figure><div class="placeholder"></div></figure>
+    </section>
 
-      <h2>Kjo villë, e vendosur në Junik, jep një përvojë unike në natyrë.</h2>
-      <p>Qëndro në qendër të natyrës me një pamje të bukur të muntave.</p>
+    <div class="listing-body">
 
-      <h2>Përmban</h2>
-      <ul>
-        <li>WiFi</li>
-        <li>Kuzhina e kompletuar</li>
-        <li>TV</li>
-      </ul>
-    </article>
+      <article class="listing-info">
+        <h2 id="listingLocation"></h2>
+        <p id="listingType"></p>
 
-    <aside class="listing-booking">
-      <p class="price"><strong>€70</strong> / nata</p>
+        <hr>
 
-      <form action="#" method="get">
-        <div class="dates">
-          <div>
-            <label for="Nga">Nga</label>
-            <input type="date" id="Nga" name="Nga">
+        <h2 id="listingHeadline"></h2>
+        <p id="listingDescription"></p>
+
+        <h2>Përmban</h2>
+        <ul id="listingFeatures"></ul>
+      </article>
+
+      <aside class="listing-booking">
+        <p class="price"><strong id="listingPrice"></strong> / <span id="listingUnit"></span></p>
+
+        <form id="bookingForm" novalidate>
+          <div class="dates">
+            <div>
+              <label for="Nga">Nga</label>
+              <input type="date" id="Nga" name="Nga">
+            </div>
+            <div>
+              <label for="Deri">Deri</label>
+              <input type="date" id="Deri" name="Deri">
+            </div>
           </div>
-          <div>
-            <label for="Deri">Deri</label>
-            <input type="date" id="Deri" name="Deri">
-          </div>
-        </div>
 
-        <label for="Persona">Persona</label>
-        <input type="number" id="riders" name="riders" min="1" value="1">
+          <label for="Persona">Persona</label>
+          <input type="number" id="Persona" name="Persona" min="1" value="1">
 
-        <button type="submit">Reserve</button>
-      </form>
-    </aside>
+          <p class="booking-message" id="bookingMessage" hidden></p>
 
+          <button type="submit" class="btn">Rezervo</button>
+        </form>
+      </aside>
+
+    </div>
   </div>
 </main>
 
-
-  
-  <footer>
+<footer>
 
     <p>Streha.</p>
 
@@ -96,8 +101,8 @@
 
     <p>Hektor Kuqi, Lorik Shala</p>
 
-    <p>Kontakto: streha@support.com</p>
+    <p>Kontakto: <a href="mailto:streha@support.com">streha@support.com</a></p>
 
 </footer>
-</body> 
-</html> 
+</body>
+</html>
