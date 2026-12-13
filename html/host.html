@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bëhu mikpritës në Streha: listo pronën tënde dhe fito të ardhura shtesë.">
+  <title>Bëhu mikpritës - Streha</title>
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/listings.css">
+  <script src="../JS/host.js" defer></script>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Streha<span>.</span></a>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Ballina</a></li>
+            <li><a href="listings.html">Listimet</a></li>
+            <li><a href="login.html">Hyr</a></li>
+            <li><a href="register.html" class="nav-cta">Regjistrohu</a></li>
+        </ul>
+    </nav>
+  </header>
+
+<main>
+
+    <section class="page-head host-head">
+        <h1>Bëhu mikpritës<span>.</span></h1>
+        <p>Ke një apartament, shtëpi apo kabinë që qëndron bosh? Listoje në Streha
+           dhe kthe hapësirën e lirë në të ardhura, me qira ditore ose mujore.</p>
+    </section>
+
+    <section class="host-steps">
+        <h2>Si funksionon?</h2>
+
+        <div class="divider">
+            <article>
+                <h3>1. Krijo llogarinë</h3>
+                <p>Regjistrohu si mikpritës. Të duhen vetëm emri, email-i dhe numri i telefonit.</p>
+            </article>
+            <article>
+                <h3>2. Listo pronën</h3>
+                <p>Shto foto, përshkrim, çmimin dhe zgjidh nëse e jep për net apo për muaj.</p>
+            </article>
+            <article>
+                <h3>3. Prit mysafirët</h3>
+                <p>Merr kërkesat për rezervim, prano ato që të përshtaten dhe fito nga çdo qëndrim.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="host host-calc">
+
+        <div>
+            <h2>Sa mund të fitosh?</h2>
+            <p>Shkruaj çmimin për natë dhe sa net në muaj mendon se do të jetë e zënë prona.</p>
+
+            <div class="calc-form">
+                <div class="calc-field">
+                    <label for="calcPrice">Çmimi për natë (€)</label>
+                    <input type="number" id="calcPrice" min="1" value="40">
+                </div>
+                <div class="calc-field">
+                    <label for="calcNights">Net të zëna në muaj: <strong id="calcNightsValue">12</strong></label>
+                    <input type="range" id="calcNights" min="1" max="30" value="12">
+                </div>
+            </div>
+        </div>
+
+        <div class="calc-result">
+            <p>Fitimi i përafërt</p>
+            <p class="calc-month"><strong id="calcMonth">€480</strong> / muaj</p>
+            <p class="calc-year"><span id="calcYear">€5760</span> në vit</p>
+        </div>
+
+    </section>
+
+    <section class="host-faq">
+        <h2>Pyetje të shpeshta</h2>
+
+        <details>
+            <summary>Sa kushton listimi në Streha?</summary>
+            <p>Listimi është falas. Streha merr vetëm një komision të vogël kur bëhet një rezervim.</p>
+        </details>
+
+        <details>
+            <summary>A mund ta jap pronën edhe për muaj?</summary>
+            <p>Po. Kur e liston, zgjidh "Afatshkurtër" për qira ditore ose "Afatgjatë" për qira mujore.</p>
+        </details>
+
+        <details>
+            <summary>Kush i vendos çmimet dhe rregullat?</summary>
+            <p>Ti. Vendos çmimin, numrin maksimal të personave dhe rregullat e shtëpisë.</p>
+        </details>
+
+        <details>
+            <summary>A duhet të pranoj çdo rezervim?</summary>
+            <p>Jo. Çdo kërkesë vjen te ti dhe vendos nëse e pranon apo jo.</p>
+        </details>
+    </section>
+
+    <section class="host-cta">
+        <h2>Gati për të filluar?</h2>
+        <a href="register.html?roli=mikprites" class="btn">Listo pronën tënde</a>
+    </section>
+
+</main>
+
+<footer>
+
+    <p>Streha.</p>
+
+    <p>&copy; 2026 Streha. Të gjitha të drejtat e rezervuara.</p>
+
+    <p>Hektor Kuqi, Lorik Shala</p>
+
+    <p>Kontakto: <a href="mailto:streha@support.com">streha@support.com</a></p>
+
+</footer>
+
+</body>
+</html>

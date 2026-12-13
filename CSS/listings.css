@@ -1,0 +1,175 @@
+/* Faqja "Listimet" (listings.html) + faqja "Bëhu mikpritës" (host.html) */
+
+/* koka e gjelbër lart, si hero i ballinës por më e ulët */
+.page-head {
+    background: var(--primary);
+    color: var(--white);
+    padding: 60px max(5.4%, calc((100% - 1200px) / 2)) 110px;
+}
+
+.page-head h1 {
+    font-size: clamp(34px, 5vw, 46px);
+    margin-bottom: 12px;
+}
+
+.page-head h1 span {
+    color: var(--accent);
+}
+
+.page-head p {
+    max-width: 520px;
+    font-size: 15px;
+    color: #D5E1DC;
+}
+
+/* fusha "Afati" është <select>, jo <input> */
+.field select {
+    width: 100%;
+    padding: 8px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: #5C594F;
+}
+
+/* ---------- host.html ---------- */
+.host-head {
+    padding-bottom: 70px;
+}
+
+.host-steps,
+.host-faq,
+.host-cta {
+    margin: 60px max(5.4%, calc((100% - 1200px) / 2));
+}
+
+.host-steps h2,
+.host-faq h2,
+.host-cta h2 {
+    font-size: 30px;
+    margin-bottom: 28px;
+}
+
+/* kalkulatori përdor kutinë bezhë .host nga style.css */
+.host-calc {
+    grid-template-columns: 1fr 260px;
+    grid-template-rows: auto;
+}
+
+.calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 420px;
+}
+
+.calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calc-field label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--primary);
+    text-transform: uppercase;
+}
+
+.calc-field input[type="number"] {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    background: var(--white);
+}
+
+.calc-field input[type="range"] {
+    accent-color: var(--primary);
+}
+
+.calc-result {
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+}
+
+.host .calc-result p {
+    color: #D5E1DC;
+    margin: 0;
+}
+
+.host .calc-result .calc-month {
+    color: var(--white);
+    margin: 8px 0;
+}
+
+.calc-month strong {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    color: var(--accent);
+}
+
+.host-faq details {
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+}
+
+.host-faq details:last-of-type {
+    border-bottom: 1px solid var(--line);
+}
+
+.host-faq summary {
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.host-faq details p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #5C594F;
+}
+
+.host-cta {
+    text-align: center;
+    margin-bottom: 90px;
+}
+
+.host-cta .btn {
+    display: inline-block;
+}
+
+@media (max-width: 650px) {
+    .page-head {
+        padding: 45px 5% 80px;
+    }
+
+    .host-head {
+        padding-bottom: 50px;
+    }
+
+    .host-steps,
+    .host-faq,
+    .host-cta {
+        margin-left: 5%;
+        margin-right: 5%;
+    }
+
+    .host-calc {
+        grid-template-columns: 1fr;
+        row-gap: 25px;
+    }
+}
