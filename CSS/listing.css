@@ -1,7 +1,5 @@
 .listing-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 30px 20px 60px;
+    padding: 30px max(5.4%, calc((100% - 1200px) / 2)) 60px;
 }
 
 /* ---- 5-photo .gallery: 1 big + 4 small ---- */
@@ -51,7 +49,58 @@
 .listing-booking input { width: 100%; padding: 8px; margin-bottom: 14px; }
 .listing-booking button { width: 100%; padding: 14px; }
 
+/* ---- shtesat: kthimi, "nuk u gjet", rezervimi ---- */
+.back-link {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--primary);
+    text-decoration: underline;
+    margin-bottom: 14px;
+}
+
+.listing-header h1 {
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.listing-info h2 { font-size: 22px; margin: 18px 0 8px; }
+.listing-info p { color: #5C594F; }
+.listing-info hr { border: none; border-top: 1px solid var(--line); margin: 24px 0 6px; }
+.listing-info ul { padding-left: 20px; line-height: 1.9; }
+
+.listing-booking {
+    background: var(--white);
+}
+.listing-booking .price { font-size: 16px; margin-bottom: 18px; }
+.listing-booking .price strong { font-size: 24px; }
+.listing-booking input {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.booking-message {
+    font-size: 13px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+.booking-message.error { background: #F8E9E5; color: #7E2F25; }
+.booking-message.success { background: #E5EFEC; color: var(--primary); }
+
+.not-found {
+    text-align: center;
+    padding: 80px 20px;
+}
+.not-found h1 { font-size: 34px; margin-bottom: 12px; }
+.not-found p { margin-bottom: 26px; color: #5C594F; }
+.not-found .btn { display: inline-block; }
+
 /* ---- phones ---- */
+@media (max-width: 650px) {
+    .listing-page { padding-left: 5%; padding-right: 5%; }
+}
+
 @media (max-width: 800px) {
     .gallery {
         grid-template-columns: 1fr;
